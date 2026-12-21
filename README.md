@@ -12,18 +12,19 @@
 private_tmp=$(mktemp -d "${TMPDIR:-/tmp}/verno-ai.XXXXXXXX") && chmod 700 "$private_tmp" && export TMPDIR="$private_tmp"
 ```
 
-Точечная проверка и полный набор тестов:
+Точечная проверка и полный набор тестов. На обычном ноутбуке полный набор может занять несколько минут:
 
 ```sh
-timeout 20s node --test lab/personal/region.test.mjs lab/personal/recovery-choice.test.mjs
-timeout 45s node --test lab/personal/*.test.mjs
+timeout 60s node --test lab/personal/region.test.mjs lab/personal/recovery-choice.test.mjs
+timeout 480s node --test --test-concurrency=1 lab/personal/*.test.mjs
 ```
 
-Две демонстрации: работа, жильё и напоминания; затем учебные сценарии с документами. Обе используют вымышленные диалоги и тестовые часы, перезапускают процессы для A и B и удаляют свою временную БД по завершении.
+Первые две демонстрации: работа, жильё и напоминания; затем учебные сценарии с документами. Обе используют вымышленные диалоги и тестовые часы, перезапускают процессы для A и B и удаляют свою временную БД по завершении. Третья демонстрация — подробный проход двух сценариев с перестановкой ролей A и B на синтетических данных.
 
 ```sh
 timeout 20s node lab/personal/demo.mjs
 timeout 20s node lab/personal/doc-journey.mjs
+timeout 60s node lab/personal/journey.mjs
 ```
 
 ## Ручная проверка и перезапуск
